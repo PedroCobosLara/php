@@ -41,7 +41,7 @@ Repositorio personal dedicado a recopilar todos los **ejercicios, tareas y expli
 | 🟣 Violeta y estética cinematográfica | 🟢 Esmeralda, crema y estilo editorial |
 | Formularios, validaciones y resultados | Teoría, tablas y ejemplos PHP |
 
-Ambas hojas son independientes, responsive y utilizan animaciones CSS y temas claro, oscuro y automático, sin JavaScript. Enlazar **solo una** en el `<head>` (ver plantilla del apartado 4).
+Ambas hojas son independientes, responsive y utilizan animaciones CSS y temas claro (por defecto) y oscuro, sin JavaScript. Enlazar **solo una** en el `<head>` (ver plantilla del apartado 4).
 
 <details>
 <summary>🟣 <b>Ejercicios — clases y plantilla</b></summary>
@@ -167,12 +167,10 @@ Copiar el bloque completo después de `</main>` y antes de `</body>`. Sirve para
 
 <fieldset>
     <legend>Tema de apariencia</legend>
-    <input type="radio" name="tema" id="tema-claro" value="claro">
+    <input type="radio" name="tema" id="tema-claro" value="claro" checked>
     <label for="tema-claro">☀ Claro</label>
     <input type="radio" name="tema" id="tema-oscuro" value="oscuro">
     <label for="tema-oscuro">☾ Oscuro</label>
-    <input type="radio" name="tema" id="tema-auto" value="auto" checked>
-    <label for="tema-auto">Auto</label>
 </fieldset>
 ```
 
