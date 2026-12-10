@@ -1,0 +1,858 @@
+/* ==========================================================
+   Variables de color registradas: el cambio entre modo claro y
+   oscuro es progresivo (incluidos los degradados).
+   ========================================================== */
+@property --fondo {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3f5fa;
+}
+@property --panel {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --tinta {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1a2030;
+}
+@property --suave {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5f6b82;
+}
+@property --linea {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dfe3ee;
+}
+@property --acento {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a63d8;
+}
+@property --acento2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1fa596;
+}
+@property --carpeta {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e9a020;
+}
+@property --carpeta2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f6cb6a;
+}
+@property --php {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7556d6;
+}
+@property --blob1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b4c0f5;
+}
+@property --blob2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b0ebe0;
+}
+@property --blob3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3d4e4;
+}
+
+:root,
+:root[data-tema="claro"] {
+  --fondo: #f3f5fa;
+  --panel: #ffffff;
+  --tinta: #1a2030;
+  --suave: #5f6b82;
+  --linea: #dfe3ee;
+  --acento: #4a63d8;
+  --acento2: #1fa596;
+  --carpeta: #e9a020;
+  --carpeta2: #f6cb6a;
+  --php: #7556d6;
+  --blob1: #b4c0f5;
+  --blob2: #b0ebe0;
+  --blob3: #f3d4e4;
+  color-scheme: light;
+}
+
+:root[data-tema="oscuro"] {
+  --fondo: #0e121a;
+  --panel: #161c28;
+  --tinta: #e6eaf3;
+  --suave: #98a4bb;
+  --linea: #262f43;
+  --acento: #8099f0;
+  --acento2: #4fcfb8;
+  --carpeta: #d98a1c;
+  --carpeta2: #f0b24f;
+  --php: #b1a0f2;
+  --blob1: #2d3a8c;
+  --blob2: #11665f;
+  --blob3: #5b2a52;
+  color-scheme: dark;
+}
+
+/* Las variables de color cambian poco a poco */
+html {
+  --t: 0.5s;
+  transition:
+    --fondo var(--t) ease,
+    --panel var(--t) ease,
+    --tinta var(--t) ease,
+    --suave var(--t) ease,
+    --linea var(--t) ease,
+    --acento var(--t) ease,
+    --acento2 var(--t) ease,
+    --carpeta var(--t) ease,
+    --carpeta2 var(--t) ease,
+    --php var(--t) ease,
+    --blob1 var(--t) ease,
+    --blob2 var(--t) ease,
+    --blob3 var(--t) ease;
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+  color: var(--tinta);
+  font:
+    16px/1.55 "Segoe UI",
+    Ubuntu,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 3rem;
+}
+
+/* ==========================================================
+   Fondo: tres luces suaves que solo animan "transform"
+   (se mueven en la GPU, sin repintar ni desenfoques)
+   ========================================================== */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fondo span {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.4;
+  will-change: transform;
+}
+.fondo .b1 {
+  width: 640px;
+  height: 640px;
+  top: -240px;
+  left: -220px;
+  background: radial-gradient(circle, var(--blob1) 0%, transparent 68%);
+  animation: flota1 45s ease-in-out infinite alternate;
+}
+.fondo .b2 {
+  width: 580px;
+  height: 580px;
+  top: 30%;
+  right: -240px;
+  background: radial-gradient(circle, var(--blob2) 0%, transparent 68%);
+  animation: flota2 55s ease-in-out infinite alternate;
+}
+.fondo .b3 {
+  width: 620px;
+  height: 620px;
+  bottom: -280px;
+  left: 20%;
+  background: radial-gradient(circle, var(--blob3) 0%, transparent 68%);
+  animation: flota3 60s ease-in-out infinite alternate;
+}
+
+@keyframes flota1 {
+  to {
+    transform: translate3d(25vw, 18vh, 0);
+  }
+}
+@keyframes flota2 {
+  to {
+    transform: translate3d(-25vw, 12vh, 0);
+  }
+}
+@keyframes flota3 {
+  to {
+    transform: translate3d(-20vw, -20vh, 0);
+  }
+}
+
+/* ==========================================================
+   Botón de tema (claro / oscuro)
+   ========================================================== */
+.tema {
+  position: fixed;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 20;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--linea);
+  background: var(--panel);
+  color: var(--tinta);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    border-color 0.3s;
+}
+.tema:hover {
+  transform: scale(1.1);
+  border-color: var(--acento);
+}
+.tema:active {
+  transform: scale(0.92);
+}
+
+.tema svg {
+  grid-area: 1 / 1;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.2, 0.5, 1),
+    opacity 0.4s;
+}
+/* Modo claro: se ve la luna (pulsar = ir a oscuro) */
+.tema .sol {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+.tema .luna {
+  opacity: 1;
+  transform: none;
+  color: var(--acento);
+}
+/* Modo oscuro: se ve el sol */
+:root[data-tema="oscuro"] .tema .sol {
+  opacity: 1;
+  transform: none;
+  color: var(--carpeta2);
+}
+:root[data-tema="oscuro"] .tema .luna {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+/* ==========================================================
+   Cabecera
+   ========================================================== */
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.ruta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  animation: entrada 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.ruta a {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  color: var(--suave);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.ruta a:hover {
+  color: var(--acento);
+  border-color: var(--acento);
+}
+.ruta .sep {
+  color: var(--suave);
+  opacity: 0.6;
+}
+
+h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: clamp(2.1rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--acento), var(--acento2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  overflow-wrap: anywhere;
+  animation: entrada 0.7s 0.06s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.75rem;
+  animation: entrada 0.7s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.resumen span {
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: var(--suave);
+  background: var(--panel);
+  border: 1px solid var(--linea);
+}
+
+.buscar {
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  margin-bottom: 0.5rem;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+  animation: entrada 0.7s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.buscar::placeholder {
+  color: var(--suave);
+}
+.buscar:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 18%, transparent);
+}
+
+h2 {
+  position: relative;
+  display: inline-block;
+  margin: 2.25rem 0 1rem;
+  font-size: 1.1rem;
+  animation: entrada 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 3px;
+  width: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--acento), var(--acento2));
+  transform-origin: left;
+  animation: trazo 0.8s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes trazo {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ==========================================================
+   Carpetas
+   ========================================================== */
+.carpetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.carpeta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s,
+    border-color 0.3s;
+  animation: entrada 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 45ms + 0.2s);
+}
+
+/* Foco de luz que sigue al ratón */
+.carpeta::before,
+.archivos a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--acento) 12%, transparent),
+    transparent 70%
+  );
+}
+.carpeta > *,
+.archivos a > * {
+  position: relative;
+  z-index: 1;
+}
+
+.carpeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--acento);
+  box-shadow: 0 12px 26px -16px
+    color-mix(in srgb, var(--acento) 55%, transparent);
+}
+.carpeta:hover::before,
+.archivos a:hover::before {
+  opacity: 1;
+}
+.carpeta:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.carpeta .texto {
+  flex: 1;
+  min-width: 0;
+}
+.carpeta strong {
+  display: block;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.carpeta small {
+  color: var(--suave);
+}
+
+.carpeta .flecha {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.carpeta:hover .flecha {
+  opacity: 1;
+  transform: none;
+}
+
+/* Icono de carpeta que se abre al pasar el ratón */
+.ico {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  overflow: visible;
+}
+.ico .atras {
+  fill: var(--carpeta);
+}
+.ico .frente {
+  fill: var(--carpeta2);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.carpeta:hover .ico .frente {
+  transform: skewX(-10deg) scaleY(0.82);
+}
+
+/* Tarjeta "subir un nivel" */
+.carpeta.padre .ico-sube {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  padding: 12px;
+  border-radius: 14px;
+  fill: none;
+  stroke: var(--suave);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: color-mix(in srgb, var(--suave) 12%, transparent);
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    stroke 0.3s;
+}
+.carpeta.padre:hover .ico-sube {
+  transform: translateY(-4px);
+  stroke: var(--acento);
+}
+
+/* ==========================================================
+   Archivos
+   ========================================================== */
+.archivos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--linea);
+}
+.archivos li {
+  animation: entrada 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 35ms + 0.25s);
+}
+.archivos li + li {
+  border-top: 1px solid var(--linea);
+}
+
+.archivos a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.15rem;
+  overflow: hidden;
+}
+.archivos a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(var(--acento), var(--acento2));
+  transform: scaleY(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.archivos a:hover::after {
+  transform: scaleY(1);
+}
+
+.ext {
+  padding: 0.3rem 0;
+  border-radius: 8px;
+  border: 1px solid var(--linea);
+  color: var(--suave);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.ext.php {
+  color: var(--php);
+  border-color: var(--php);
+}
+.archivos a:hover .ext:not(.php) {
+  color: var(--acento);
+  border-color: var(--acento);
+}
+
+.nombre {
+  overflow-wrap: anywhere;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.archivos a:hover .nombre {
+  transform: translateX(5px);
+}
+.meta {
+  color: var(--suave);
+  font-size: 0.85rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vacio {
+  padding: 2rem 0;
+  color: var(--suave);
+}
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+footer {
+  margin-top: auto;
+  padding: 1.75rem 1.25rem 2.25rem;
+  text-align: center;
+  border-top: 1px solid var(--linea);
+  background: var(--panel);
+}
+footer p {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+
+.footer-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.footer-enlaces a,
+.btn-contacto {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--linea);
+  background: var(--fondo);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    border-color 0.3s,
+    color 0.3s;
+}
+.footer-enlaces a::before,
+.btn-contacto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, var(--acento), var(--acento2));
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.footer-enlaces a:hover,
+.btn-contacto:hover {
+  transform: translateY(-3px);
+  border-color: transparent;
+  color: #fff;
+}
+.footer-enlaces a:hover::before,
+.btn-contacto:hover::before {
+  transform: none;
+}
+.footer-enlaces a:active,
+.btn-contacto:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+/* Iconos del footer (dibujados con máscaras, sin imágenes) */
+footer i {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+
+i.github {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E");
+}
+i.linkedin {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'/%3E%3C/svg%3E");
+}
+i.contacto {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================
+   Ventana de contacto (popover)
+   ========================================================== */
+#contacto {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 420px);
+  height: fit-content;
+  padding: 2rem 1.75rem 1.75rem;
+  text-align: center;
+  color: var(--tinta);
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
+
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1),
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+#contacto:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  #contacto:popover-open {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+
+#contacto::backdrop {
+  background: rgba(8, 12, 20, 0.55);
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+#contacto:popover-open::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  #contacto:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+
+#contacto h2 {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+  animation: none;
+}
+#contacto h2::after {
+  display: none;
+}
+#contacto p {
+  margin: 0 0 1.25rem;
+  color: var(--suave);
+}
+
+.cerrar-contacto {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--suave);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    color 0.3s,
+    background-color 0.3s;
+}
+.cerrar-contacto:hover {
+  transform: rotate(90deg);
+  color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 12%, transparent);
+}
+
+.contacto-datos {
+  display: grid;
+  gap: 0.7rem;
+}
+.contacto-datos a {
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--linea);
+  overflow-wrap: anywhere;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    border-color 0.3s,
+    color 0.3s;
+}
+.contacto-datos a:hover {
+  transform: translateY(-2px);
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* ==========================================================
+   Móvil y accesibilidad
+   ========================================================== */
+@media (max-width: 560px) {
+  main {
+    padding-top: 5rem;
+  }
+  .archivos a {
+    grid-template-columns: 52px 1fr;
+  }
+  .meta {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
