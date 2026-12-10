@@ -28,7 +28,7 @@ Repositorio personal dedicado a recopilar todos los **ejercicios, tareas y expli
 | 🍎 macOS | `/Applications/XAMPP/xamppfiles/htdocs` |
 
 4. Iniciar **Apache** desde XAMPP (en Linux, si es necesario, `sudo /opt/lampp/lampp startapache`). Iniciar MySQL solo si el ejercicio utiliza una base de datos.
-5. Abrir [http://localhost/cobos-php/](http://localhost/cobos-php/) y navegar hasta el archivo PHP deseado, o introducir directamente su ruta en la URL.
+5. Abrir [http://localhost/cobos-php/](http://localhost/php-main/) y navegar hasta el archivo PHP deseado, o introducir directamente su ruta en la URL.
 
 > [!IMPORTANT]
 > PHP necesita un servidor. No abrir los archivos mediante `file://` ni utilizar Live Server como sustituto de Apache. Si Apache usa otro puerto, añadirlo a la URL.
@@ -41,7 +41,7 @@ Repositorio personal dedicado a recopilar todos los **ejercicios, tareas y expli
 | 🟣 Violeta y estética cinematográfica | 🟢 Esmeralda, crema y estilo editorial |
 | Formularios, validaciones y resultados | Teoría, tablas y ejemplos PHP |
 
-Ambas hojas son independientes, responsive y utilizan animaciones CSS y temas claro (por defecto) y oscuro, sin JavaScript. Enlazar **solo una** en el `<head>` (ver plantilla del apartado 4).
+Ambas hojas son independientes, responsive y utilizan animaciones CSS y temas claro (por defecto) y oscuro, sin JavaScript. Enlazar **solo una** en el `<head>` (ver plantilla del apartado 4). Además no incluye el CSS de algunos proyectos
 
 <details>
 <summary>🟣 <b>Ejercicios — clases y plantilla</b></summary>
