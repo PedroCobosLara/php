@@ -1,0 +1,698 @@
+/* GAME V5 — Vice City Neon. Animate.css opcional para entradas. */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css");
+/* VICE SUNSET — Registro | CSS puro */
+:root {
+  color-scheme: dark;
+  --fondo: #20112f;
+  --panel: #38204d;
+  --violeta: #6639b5;
+  --rosa: #e84a9b;
+  --coral: #ff8066;
+  --dorado: #ffd18b;
+  --texto: #fff5f8;
+  --secundario: #cbbbd7;
+  --error: #ff9aab;
+  --degradado: linear-gradient(
+    110deg,
+    var(--rosa),
+    var(--coral),
+    var(--dorado)
+  );
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  isolation: isolate;
+}
+/* Atardecer y textura cinematográfica */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  background:
+    radial-gradient(ellipse at 12% 85%, #ff96786b, transparent 48%),
+    radial-gradient(ellipse at 88% 18%, #7545b5c9, transparent 55%),
+    radial-gradient(ellipse at 65% 90%, #e84a9b80, transparent 55%), #20112f;
+  background-size: 130% 130%;
+}
+body::after {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, #20112f12 3px 4px),
+    linear-gradient(0deg, #20112fbb, transparent 65%);
+}
+body > div {
+  width: min(100%, 460px);
+}
+body > div > div > div {
+  position: relative;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid #e84a9b66;
+  border-radius: 24px;
+  background: #20112fef;
+  box-shadow:
+    0 30px 90px #20112f88,
+    0 0 45px #e84a9b22;
+  text-align: center;
+  animation: entrada 0.55s ease backwards;
+}
+body > div > div > div::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 30%;
+  width: 40%;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--degradado);
+  box-shadow: 0 0 18px var(--rosa);
+}
+h1 {
+  margin: 0 0 30px;
+  font-size: clamp(28px, 6vw, 38px);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -1.5px;
+  color: var(--coral);
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+form {
+  display: grid;
+  gap: 18px;
+  text-align: left;
+}
+form > div {
+  min-width: 0;
+  animation: entrada 0.65s ease backwards;
+}
+form > div:nth-child(2) {
+  animation-delay: 0.08s;
+}
+form > div:nth-child(3) {
+  animation-delay: 0.16s;
+}
+form > div:nth-child(4) {
+  animation-delay: 0.24s;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  transition: color 0.25s;
+}
+form > div:focus-within label {
+  color: var(--dorado);
+}
+input {
+  font: inherit;
+}
+input[type="text"],
+input[type="password"] {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #78558e;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--texto);
+  font-size: 16px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+}
+input[type="text"]:hover,
+input[type="password"]:hover {
+  border-color: var(--rosa);
+}
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow:
+    0 0 0 3px #e84a9b30,
+    0 0 20px #e84a9b20;
+  background: #49285d;
+}
+/* Los span existentes contienen errores PHP. */
+form span {
+  display: block;
+  color: var(--error) !important;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+form span:empty {
+  display: none;
+}
+form > div:has(span:not(:empty)) input {
+  border-color: var(--error);
+}
+form > div:last-of-type {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+form > div:last-of-type label {
+  margin: 0;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--rosa);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+input[type="submit"] {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--degradado);
+  background-size: 200% 100%;
+  color: var(--fondo);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 24px #e84a9b44;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background-position 0.5s;
+}
+input[type="submit"]:hover {
+  transform: translateY(-3px);
+  background-position: 100% 0;
+  box-shadow: 0 10px 32px #ff806666;
+}
+input[type="submit"]:active {
+  transform: scale(0.98);
+}
+p {
+  margin: 24px 0 5px;
+  font-size: 0.88rem;
+  color: var(--secundario);
+}
+a {
+  color: #ff9acb;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition:
+    color 0.25s,
+    text-shadow 0.25s;
+}
+a:hover {
+  color: var(--dorado);
+  text-decoration: underline;
+  text-shadow: 0 0 12px #ff806688;
+}
+a:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="submit"]:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--rosa);
+  color: var(--fondo);
+}
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes atardecer {
+  from {
+    background-position: 0% 20%;
+  }
+  to {
+    background-position: 100% 80%;
+  }
+}
+@media (max-width: 480px) {
+  body {
+    padding: 22px 14px;
+  }
+  body > div > div > div {
+    border-radius: 18px;
+  }
+  form {
+    gap: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =====================================================
+   FOOTER Y CONTACTO — VICE SUNSET
+   ===================================================== */
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  padding: 0;
+}
+body > div {
+  width: min(100%, 496px);
+  padding: 32px 18px;
+}
+footer {
+  position: relative;
+  align-self: end;
+  width: 100%;
+  padding: 22px 18px;
+  text-align: center;
+  background: #20112fef;
+  border-top: 1px solid #e84a9b55;
+  box-shadow: 0 -8px 40px #20112f33;
+}
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--degradado);
+  background-size: 200% 100%;
+}
+footer p {
+  margin: 0 0 14px;
+  color: var(--secundario);
+  line-height: 1.6;
+}
+.footer-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 24px;
+}
+.footer-enlaces a,
+.btn-contacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    color 0.25s,
+    transform 0.25s,
+    filter 0.25s;
+}
+.footer-enlaces a:hover,
+.btn-contacto:hover {
+  color: var(--dorado);
+  transform: translateY(-3px);
+  text-decoration: none;
+  filter: drop-shadow(0 0 8px #e84a9b88);
+}
+.footer-enlaces i {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--icono) center / contain no-repeat;
+  mask: var(--icono) center / contain no-repeat;
+}
+.github {
+  color: var(--rosa);
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.16a10.7 10.7 0 0 1 5.63 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z'/%3E%3C/svg%3E");
+}
+.linkedin {
+  color: var(--coral);
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5c0-1.2-.4-2-1.5-2-1.3 0-1.8.9-1.8 2v5H9.8V9h2.9v1.4c.5-.9 1.5-1.6 3-1.6 2.3 0 3.3 1.5 3.3 4.3Z'/%3E%3C/svg%3E");
+}
+.contacto {
+  color: var(--dorado);
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E");
+}
+#contacto {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 36px 24px 28px;
+  border: 1px solid #e84a9b99;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #38204d, #20112f);
+  color: var(--texto);
+  text-align: center;
+  box-shadow:
+    0 24px 100px #0009,
+    0 0 35px #e84a9b33;
+}
+#contacto:popover-open {
+  animation: entrada 0.35s ease both;
+}
+#contacto::backdrop {
+  background: #20112f99;
+}
+#contacto h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-style: italic;
+  text-transform: uppercase;
+  color: var(--coral);
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#contacto p {
+  margin: 0 0 24px;
+}
+.cerrar-contacto {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e84a9b55;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--texto);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    background 0.25s,
+    color 0.25s;
+}
+.cerrar-contacto:hover {
+  transform: rotate(90deg);
+  background: var(--rosa);
+  color: var(--fondo);
+}
+.contacto-datos {
+  display: grid;
+  gap: 12px;
+}
+.contacto-datos a {
+  display: block;
+  padding: 14px 10px;
+  border: 1px solid #78558e;
+  border-radius: 10px;
+  background: #20112f;
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    color 0.25s;
+}
+.contacto-datos a:hover {
+  border-color: var(--coral);
+  box-shadow: 0 0 18px #e84a9b33;
+  text-decoration: none;
+}
+.btn-contacto:focus-visible,
+.cerrar-contacto:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 4px;
+}
+@media (max-width: 480px) {
+  body > div {
+    padding: 22px 14px;
+  }
+  footer {
+    padding: 18px 12px;
+  }
+  footer p {
+    font-size: 0.78rem;
+  }
+  .footer-enlaces {
+    gap: 6px 16px;
+  }
+}
+
+/* Interacciones locales: sin animaciones infinitas ni seguimiento JS. */
+body > div > div > div {
+  background: linear-gradient(145deg, #43234f, #291639 75%);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+  animation: entrada 0.55s ease backwards;
+}
+h1::before {
+  content: "G A M E";
+  display: block;
+  margin-bottom: 12px;
+  font: 700 0.75rem system-ui;
+  letter-spacing: 0.45em;
+  color: var(--dorado);
+  -webkit-text-fill-color: var(--dorado);
+}
+form > div {
+  transition: transform 0.2s ease;
+}
+form > div:focus-within {
+  transform: translateX(3px);
+}
+form > div:focus-within label {
+  color: var(--coral);
+}
+body > div > div > div:focus-within {
+  border-color: var(--rosa);
+}
+@media (hover: hover) and (pointer: fine) {
+  body > div > div > div:hover {
+    border-color: var(--rosa);
+    box-shadow:
+      0 24px 60px #0008,
+      0 0 32px #e84a9b30;
+  }
+  form > div:hover label {
+    color: var(--coral);
+  }
+  form > div:hover input:not([type="checkbox"]) {
+    border-color: var(--rosa);
+  }
+  h1:hover {
+    animation: pulse 0.45s ease both;
+  }
+  .footer-enlaces a:hover i,
+  .btn-contacto:hover i {
+    animation: headShake 0.45s ease both;
+  }
+  input[type="submit"]:hover {
+    box-shadow: 0 8px 24px #ff806655;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* V5 — Movimiento reactivo y ambiente ligero */
+body::before {
+  inset: -5%;
+  animation: ambiente 18s ease-in-out infinite alternate;
+}
+@keyframes ambiente {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 1%, 0) scale(1.05);
+  }
+}
+body::after {
+  background: linear-gradient(0deg, #20112f66, transparent 65%);
+}
+body > div > div > div {
+  background: linear-gradient(145deg, #43234ff5, #291639f7 75%);
+}
+body > div > div > div::before {
+  transition:
+    width 0.45s,
+    left 0.45s;
+}
+h1 {
+  background-size: 180% 100%;
+  transition: background-position 0.6s;
+}
+form > div {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+form > div:focus-within {
+  transform: translateX(5px);
+}
+form label {
+  transition:
+    color 0.25s,
+    transform 0.25s;
+}
+form > div:focus-within label {
+  transform: translateX(3px);
+}
+form span:not(:empty) {
+  animation: entrada 0.35s ease backwards;
+}
+input[type="checkbox"] {
+  transition: transform 0.25s;
+}
+input[type="checkbox"]:checked {
+  animation: game-check 0.35s ease;
+}
+@keyframes game-check {
+  50% {
+    transform: scale(1.25) rotate(-8deg);
+  }
+}
+input[type="submit"] {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background-position 0.55s;
+}
+body > div > div > div > a {
+  display: inline-block;
+  position: relative;
+}
+body > div > div > div > a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--degradado);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+footer {
+  background: #291639f5;
+  animation: entrada 0.6s 0.2s ease backwards;
+}
+footer::before {
+  transition: background-position 0.6s;
+}
+#contacto {
+  background: linear-gradient(145deg, #43234f, #291639);
+}
+#contacto:popover-open {
+  animation: entrada 0.4s ease backwards;
+}
+#contacto:popover-open .contacto-datos a {
+  animation: entrada 0.4s 0.12s ease backwards;
+}
+#contacto:popover-open .contacto-datos a:nth-child(2) {
+  animation-delay: 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  body > div > div > div:hover::before,
+  body > div > div > div:focus-within::before {
+    left: 8%;
+    width: 84%;
+  }
+  h1:hover {
+    background-position: 100% 0;
+    animation: pulse 0.55s ease;
+  }
+  form > div:hover {
+    transform: translateX(4px);
+  }
+  form > div:hover label {
+    transform: translateX(3px);
+  }
+  input[type="submit"]:hover {
+    transform: translateY(-4px) scale(1.015);
+  }
+  input[type="submit"]:active {
+    transform: scale(0.97);
+  }
+  body > div > div > div > a:hover {
+    text-decoration: none;
+  }
+  body > div > div > div > a:hover::after {
+    transform: scaleX(1);
+  }
+  footer:hover::before {
+    background-position: 100% 0;
+  }
+  .footer-enlaces a:hover i,
+  .btn-contacto:hover i {
+    animation: headShake 0.55s ease;
+  }
+  .contacto-datos a {
+    transition:
+      transform 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .contacto-datos a:hover {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  body::before {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
