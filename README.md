@@ -1,50 +1,67 @@
+<!-- CABECERA: personaliza los colores y el texto en la URL -->
 <div align="center">
 
-# 🐘 COBOS PHP
+<img width="100%" alt="Cobos PHP - Desarrollo de Aplicaciones Web" src="https://capsule-render.vercel.app/api?type=waving&color=0:433878,100:777BB4&height=220&section=header&text=COBOS%20PHP&fontSize=54&fontColor=FFFFFF&animation=fadeIn&fontAlignY=35&desc=Desarrollo%20de%20Aplicaciones%20Web%20%C2%B7%20DAW&descAlignY=57" />
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-167D65?style=for-the-badge&logo=css&logoColor=white)
 ![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
 
-[![GitHub](https://img.shields.io/badge/GitHub-PedroCobosLara-181717?style=flat-square&logo=github)](https://github.com/PedroCobosLara)
+![Último commit](https://img.shields.io/github/last-commit/PedroCobosLara/php?style=flat-square&color=777BB4&label=Última%20actualización)
+
+[📚 Repositorio](#repositorio) · [🚀 XAMPP](#xampp) · [🎨 Estilos](#estilos) · [🧩 Plantillas](#plantillas)
 
 </div>
 
-## 📚 1. Sobre el repositorio
+---
 
-Repositorio personal dedicado a recopilar todos los **ejercicios, tareas y explicaciones de PHP realizados en clase** durante mis estudios de Desarrollo de Aplicaciones Web (DAW).
+<a id="repositorio"></a>
+## 📚 01 · Sobre el repositorio
 
-## 🚀 2. Visualizar con XAMPP
+Espacio personal donde recopilo las prácticas, tareas y apuntes de PHP de mis clases de **Desarrollo de Aplicaciones Web (DAW)**.
 
-1. Descargar e instalar [XAMPP](https://www.apachefriends.org/es/index.html).
-2. Descargar el repositorio desde **Code → Download ZIP** y descomprimirlo.
-3. Copiar la carpeta completa a `htdocs` y nombrarla `cobos-php`.
+---
 
-| Sistema | Ubicación habitual de `htdocs` |
+<a id="xampp"></a>
+## 🚀 02 · Visualizar con XAMPP
+
+1. Instala [XAMPP](https://www.apachefriends.org/es/index.html).
+2. Descarga el repositorio mediante **Code → Download ZIP** y extrae los archivos.
+3. Coloca la carpeta en `htdocs` con el nombre `cobos-php`.
+
+| Sistema | Ruta de `htdocs` |
 | :--- | :--- |
 | 🪟 Windows | `C:\xampp\htdocs` |
 | 🐧 Linux | `/opt/lampp/htdocs` |
 | 🍎 macOS | `/Applications/XAMPP/xamppfiles/htdocs` |
 
-4. Iniciar **Apache** desde XAMPP (en Linux, si es necesario, `sudo /opt/lampp/lampp startapache`). Iniciar MySQL solo si el ejercicio utiliza una base de datos.
-5. Abrir [http://localhost/php-main/](http://localhost/php-main/) y navegar hasta el archivo PHP deseado, o introducir directamente su ruta en la URL.
+4. Arranca Apache. Activa MySQL únicamente para prácticas con base de datos. En Linux puedes usar:
+
+```bash
+sudo /opt/lampp/lampp startapache
+```
+
+5. Accede a [http://localhost/cobos-php/](http://localhost/cobos-php/) o escribe la ruta del ejercicio directamente.
 
 > [!IMPORTANT]
-> PHP necesita un servidor. No abrir los archivos mediante `file://` ni utilizar Live Server como sustituto de Apache. Si Apache usa otro puerto, añadirlo a la URL.
+> Ejecuta PHP mediante Apache, no mediante `file://` ni Live Server. Si el servidor utiliza otro puerto, inclúyelo en la dirección.
 
-## 🎨 3. Hojas de estilos
+---
+
+<a id="estilos"></a>
+## 🎨 03 · Hojas de estilos
 
 | ![Ejercicios](https://img.shields.io/badge/EJERCICIOS-7762C4?style=for-the-badge) | ![Explicaciones](https://img.shields.io/badge/EXPLICACIONES-167D65?style=for-the-badge) |
 | :--- | :--- |
 | `ejercicios.css` | `explicaciones.css` |
-| 🟣 Violeta y estética cinematográfica | 🟢 Esmeralda, crema y estilo editorial |
-| Formularios, validaciones y resultados | Teoría, tablas y ejemplos PHP |
+| 🟣 Violeta · Cinematográfico | 🟢 Esmeralda y crema · Editorial |
+| Formularios y validaciones | Teoría, tablas y ejemplos |
 
-Ambas hojas son independientes, responsive y utilizan animaciones CSS y temas claro (por defecto) y oscuro, sin JavaScript. Enlazar **solo una** en el `<head>` (ver plantilla del apartado 4). Además no incluye el CSS de algunos proyectos
+Las dos hojas funcionan por separado, se adaptan a móviles, incluyen animaciones CSS y permiten elegir entre tema claro (inicial) y oscuro sin JavaScript. Vincula únicamente una desde el `head`. Algunos proyectos tienen estilos propios.
 
 <details>
-<summary>🟣 <b>Ejercicios — clases y plantilla</b></summary>
+<summary>🟣 <b>Ejercicios · Clases y plantilla</b></summary>
 
 | Clase | Uso |
 | :--- | :--- |
@@ -76,12 +93,12 @@ Ambas hojas son independientes, responsive y utilizan animaciones CSS y temas cl
 </main>
 ```
 
-La validación se realiza en PHP, no en CSS.
+La lógica de validación corresponde a PHP, no a la hoja de estilos.
 
 </details>
 
 <details>
-<summary>🟢 <b>Explicaciones — plantilla sin clases ni ID</b></summary>
+<summary>🟢 <b>Explicaciones · Plantilla sin clases ni ID</b></summary>
 
 ```php
 <main>
@@ -97,13 +114,17 @@ echo $nombre;
 </main>
 ```
 
-Usar etiquetas HTML normales. `pre` y `code` muestran código escapado; `output` presenta el resultado de PHP. CSS no colorea automáticamente la sintaxis.
+Utiliza HTML estándar: `pre` y `code` para el código escapado y `output` para la salida PHP. La hoja no incorpora resaltado automático de sintaxis.
 
 </details>
 
-## 🧩 4. Plantillas para copiar y pegar
+---
 
-### 📄 Head
+<a id="plantillas"></a>
+## 🧩 04 · Plantillas para copiar y pegar
+
+<details>
+<summary>📄 <b>Head · Configuración y CSS</b></summary>
 
 ```html
 <head>
@@ -114,9 +135,12 @@ Usar etiquetas HTML normales. `pre` y `code` muestran código escapado; `output`
 </head>
 ```
 
-Para teoría, cambiar `ejercicios.css` por `explicaciones.css`. La ruta absoluta funciona si el proyecto está en `htdocs/cobos-php`; si cambia su nombre, ajustar la ruta.
+Para apuntes, sustituye `ejercicios.css` por `explicaciones.css`. Ajusta la ruta absoluta si renombras la carpeta del proyecto.
 
-### 🧭 Header
+</details>
+
+<details>
+<summary>🧭 <b>Header · Navegación</b></summary>
 
 ```html
 <header>
@@ -129,11 +153,14 @@ Para teoría, cambiar `ejercicios.css` por `explicaciones.css`. La ruta absoluta
 </header>
 ```
 
-El índice se ajusta en varias filas. Para saltar dentro de una página, añadir el ID correspondiente al destino. En teoría sin ID, usar enlaces a otros archivos.
+El menú puede ocupar varias filas. Los enlaces internos necesitan un ID de destino; para teoría sin ID, enlaza otros archivos.
 
-### 🔗 Footer, contacto y selector de tema
+</details>
 
-Copiar el bloque completo después de `</main>` y antes de `</body>`. Sirve para ambas hojas de estilos.
+<details>
+<summary>🔗 <b>Footer · Contacto y selector de tema</b></summary>
+
+Inserta todo el bloque entre `</main>` y `</body>`. Es compatible con ambas hojas.
 
 ```html
 <footer>
@@ -152,7 +179,6 @@ Copiar el bloque completo después de `</main>` y antes de `</body>`. Sirve para
         </button>
     </div>
 </footer>
-
 <dialog id="contacto" popover aria-labelledby="titulo-contacto">
     <button type="button" class="cerrar-contacto"
             popovertarget="contacto" popovertargetaction="hide"
@@ -164,7 +190,6 @@ Copiar el bloque completo después de `</main>` y antes de `</body>`. Sirve para
         <a href="tel:+34744602619">+34 744 602 619</a>
     </div>
 </dialog>
-
 <fieldset>
     <legend>Tema de apariencia</legend>
     <input type="radio" name="tema" id="tema-claro" value="claro" checked>
@@ -174,5 +199,22 @@ Copiar el bloque completo después de `</main>` y antes de `</body>`. Sirve para
 </fieldset>
 ```
 
+</details>
+
 > [!NOTE]
-> El contacto utiliza Popover y el selector de tema utiliza `:has()`: requieren un navegador moderno. El tema manual no se guarda de forma persistente. Si no se aplican los estilos, revisar la ruta CSS y recargar con `Ctrl + F5`.
+> Popover y `:has()` necesitan un navegador moderno. La elección de tema no persiste. Si falla el CSS, comprueba su ruta y recarga con `Ctrl + F5`.
+
+---
+
+<div align="center">
+
+### 👨‍💻 Pedro Cobos Lara
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PedroCobosLara)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/pedro-cobos-lara/)
+
+[↑ Volver arriba](#repositorio)
+
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:433878,100:777BB4&height=110&section=footer" />
+
+</div>
