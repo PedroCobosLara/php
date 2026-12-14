@@ -1,7 +1,7 @@
-<!-- CABECERA: personaliza los colores y el texto en la URL -->
+<!-- CABECERA: edita assets/php-header.svg para personalizar la cabecera -->
 <div align="center">
 
-<img width="100%" alt="Cobos PHP - Desarrollo de Aplicaciones Web" src="https://capsule-render.vercel.app/api?type=waving&color=0:433878,100:777BB4&height=220&section=header&text=COBOS%20PHP&fontSize=54&fontColor=FFFFFF&animation=fadeIn&fontAlignY=35&desc=Desarrollo%20de%20Aplicaciones%20Web%20%C2%B7%20DAW&descAlignY=57" />
+<img width="100%" alt="Cobos PHP - Desarrollo de Aplicaciones Web" src="assets/php-header.svg" />
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
